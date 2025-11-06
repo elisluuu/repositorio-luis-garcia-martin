@@ -1,127 +1,204 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+/* trabajo.css — estilo alternativo, minimal y tecnológico */
+/* Fuente: Inter (neutra y moderna) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
 
-/* --- Reset básico --- */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root{
+  --bg:#0b0f14;        /* fondo principal */
+  --panel:#0f1720;     /* tarjetas */
+  --muted:#9aa6b2;     /* texto secundario */
+  --accent:#18a0b0;    /* acento turquesa */
+  --accent-2:#ff7a59;  /* acento secundario naranja */
+  --radius:10px;
 }
 
-body {
-  font-family: 'Poppins', sans-serif;
-  background-color: #0d1117; /* Fondo oscuro azulado */
-  color: #e6edf3; /* Gris claro ligeramente azulado */
-  line-height: 1.7;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: linear-gradient(180deg,var(--bg) 0%, #061018 100%);
+  color:#e6eef6;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+  padding-bottom:40px;
 }
 
-/* --- Contenedor principal --- */
-.container {
-  width: 90%;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 20px 0;
+/* Contenedor central */
+.container{
+  width:92%;
+  max-width:980px;
+  margin:28px auto;
+  padding:6px;
 }
 
-/* --- Encabezado y navegación --- */
-header {
-  background-color: #161b22;
-  border-bottom: 2px solid #7b5cfb; /* Violeta brillante */
-  padding: 15px 0;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+/* Header sencillo, barra compacta */
+header{
+  position:sticky;
+  top:12px;
+  z-index:30;
+  backdrop-filter: blur(6px);
+  margin: 8px 0 20px;
+}
+nav.nav-container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 12px;
+  padding:12px 16px;
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
 }
 
-.nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 90%;
-  margin: 0 auto;
+/* Logo más discreto y vertical centering */
+.logo{
+  font-weight:700;
+  color:#f8fbff;
+  text-decoration:none;
+  font-size:0.98rem;
+  display:inline-block;
+}
+.logo span{
+  display:block;
+  font-weight:500;
+  color:var(--muted);
+  font-size:0.78rem;
+  margin-top:2px;
 }
 
-.logo {
-  font-size: 1.6em;
-  font-weight: 700;
-  color: #fff;
-  text-decoration: none;
+/* Menú: simple list inline, con píldoras */
+.nav-menu ul{
+  list-style:none;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.nav-menu a{
+  display:inline-block;
+  padding:8px 12px;
+  color:var(--muted);
+  text-decoration:none;
+  border-radius:999px;
+  font-weight:600;
+  font-size:0.87rem;
+}
+.nav-menu a.active,
+.nav-menu a:hover{
+  color:#061018;
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  box-shadow: 0 6px 18px rgba(24,160,176,0.12);
+  transform: translateY(-2px);
 }
 
-.logo span {
-  color: #7b5cfb;
+/* Section titles: left aligned, modern */
+.section-title{
+  font-size:1.6rem;
+  margin:18px 0;
+  color:#f6fbff;
+  font-weight:700;
+  display:inline-block;
+  position:relative;
+}
+.section-title span{
+  color:var(--accent);
+  font-weight:700;
+  margin-left:6px;
+  font-size:1.05rem;
 }
 
-.nav-menu ul {
-  list-style: none;
-  display: flex;
-  gap: 20px;
+/* Cards: clear separation with subtle border and inner spacing */
+.content-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.03);
+  padding:22px;
+  border-radius:var(--radius);
+  margin-bottom:18px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.5);
 }
 
-.nav-menu a {
-  color: #e6edf3;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.95em;
+/* Texto y listas legibles */
+.content-card p, .content-card li{
+  color:#dfe9ef;
+  font-size:0.98rem;
+}
+.content-card ul{
+  margin-top:8px;
+  padding-left:18px;
+}
+.content-card li{
+  margin-bottom:8px;
 }
 
-.nav-menu a:hover,
-.nav-menu a.active {
-  color: #7b5cfb;
+/* Enlaces */
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Imagen principal: marco simple */
+.content-card img{
+  display:block;
+  width:100%;
+  border-radius:8px;
+  margin-top:10px;
+  border: 1px solid rgba(255,255,255,0.03);
 }
 
-/* --- Títulos de sección --- */
-.section-title {
-  text-align: center;
-  font-size: 2em;
-  margin: 40px 0 20px;
-  font-weight: 700;
-  color: #fff;
+/* Layout responsivo: columnas en secciones si se desea */
+@media(min-width:900px){
+  /* ejemplo: colocar imagen y texto lado a lado en la sección de descripción */
+  #descripcion .content-card{
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:18px;
+    align-items:start;
+  }
+  #descripcion img{max-height:250px;object-fit:cover}
 }
 
-.section-title span {
-  color: #7b5cfb;
+/* Footer discreto */
+footer{
+  text-align:center;
+  margin-top:26px;
+  color:var(--muted);
+  font-size:0.9rem;
+  padding:18px 0;
 }
 
-/* --- Tarjetas de contenido --- */
-.content-card {
-  background-color: #1c222b;
-  padding: 25px;
-  border-radius: 10px;
-  margin-bottom: 25px;
-  border-left: 4px solid #7b5cfb;
+/* Ajuste para anclas (evitar que el header fije encima del contenido) */
+section{scroll-margin-top:80px}
+
+/* Pequeños detalles: etiqueta nueva */
+.badge-nuevo{
+  display:inline-block;
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#061018;
+  font-weight:700;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:0.78rem;
 }
 
-/* --- Listas y enlaces --- */
-ul {
-  list-style-position: inside;
-  margin-top: 10px;
+/* Formularios simples (si tienes inputs) */
+input, textarea, select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:6px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:#071018;
+  color:#e9f5f7;
+  margin-top:8px;
 }
 
-a {
-  color: #7b5cfb;
-  text-decoration: none;
+/* Botón principal */
+button, .btn{
+  display:inline-block;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#061018;
+  border:none;
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
 }
 
-a:hover {
-  text-decoration: underline;
-}
-
-/* --- Imágenes --- */
-img {
-  max-width: 100%;
-  border-radius: 8px;
-  display: block;
-  margin: 10px auto;
-}
-
-/* --- Footer --- */
-footer {
-  text-align: center;
-  padding: 25px 0;
-  background-color: #161b22;
-  border-top: 1px solid #2a313c;
-  font-size: 0.9em;
-  color: #9ca7b3;
-  margin-top: 40px;
-}
-
+/* Texto pequeño */
+.small{color:var(--muted);font-size:0.9rem}
