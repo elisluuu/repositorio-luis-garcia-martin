@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- Reset básico --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #0d1117; /* Fondo oscuro azulado */
+  color: #e6edf3; /* Gris claro ligeramente azulado */
+  line-height: 1.7;
+}
+
+/* --- Contenedor principal --- */
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* --- Encabezado y navegación --- */
+header {
+  background-color: #161b22;
+  border-bottom: 2px solid #7b5cfb; /* Violeta brillante */
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 1.6em;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #7b5cfb;
+}
+
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-menu a {
+  color: #e6edf3;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: #7b5cfb;
+}
+
+/* --- Títulos de sección --- */
+.section-title {
+  text-align: center;
+  font-size: 2em;
+  margin: 40px 0 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.section-title span {
+  color: #7b5cfb;
+}
+
+/* --- Tarjetas de contenido --- */
+.content-card {
+  background-color: #1c222b;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  border-left: 4px solid #7b5cfb;
+}
+
+/* --- Listas y enlaces --- */
+ul {
+  list-style-position: inside;
+  margin-top: 10px;
+}
+
+a {
+  color: #7b5cfb;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* --- Imágenes --- */
+img {
+  max-width: 100%;
+  border-radius: 8px;
+  display: block;
+  margin: 10px auto;
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  padding: 25px 0;
+  background-color: #161b22;
+  border-top: 1px solid #2a313c;
+  font-size: 0.9em;
+  color: #9ca7b3;
+  margin-top: 40px;
+}
+
